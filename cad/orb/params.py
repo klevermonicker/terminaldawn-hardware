@@ -75,10 +75,14 @@ CASSETTE = (84.0, 38.0, 14.0)   # w, h, thickness; rides on the door's back
 SD_CARD = (11.0, 15.0, 0.76)
 SD_SLOTS, SD_PITCH = 24, 3.0
 
-# cheek toggles (3 per side, above the hub, on the outer sphere)
-TOGGLE_RHO = 78.0           # distance from the pivot axis
-TOGGLE_PSI = (5.0, 30.0, 55.0)   # deg from 'up the face' round toward the back
-TOGGLE = dict(hole=6.4, land=15.0, body=(13.0, 8.0, 10.0), lever=(3.0, 10.0))   # mini toggle, M6 bushing. CONFIRM
+# cheek buttons (3 per side, above the hub, on the outer sphere): Adafruit rugged metal 16 mm latching on/off with an
+# LED ring (482 green, 915 blue, 916 red, 917 white). Chrome bezel 1.5 mm proud, so nothing catches in travel.
+BUTTON_RHO = 78.0           # distance from the pivot axis
+BUTTON_PSI = (5.0, 30.0, 55.0)   # deg from 'up the face' round toward the back
+BUTTON = dict(hole=16.3, face=20.0, land=26.0, bezel=(18.0, 1.5), body=(16.0, 29.7), pins=5.6,
+              nut=(22.0, 3.0))  # M16x1, 19 AF nut (22 across corners); body + pins from the bezel's back face
+# mini toggle, M6 bushing: the battery cut-off in the power drawer (cradle.py). CONFIRM
+TOGGLE = dict(hole=6.4, land=15.0, body=(13.0, 8.0, 10.0), lever=(3.0, 10.0))
 
 # shell joints
 LIP_T, LIP_W = 2.5, 11.0    # cheek / belly lips that run under the neighbouring piece
@@ -92,7 +96,7 @@ TUBE_OD, TUBE_ID = 20.0, 16.0   # aluminium tube trunnions (purely mechanical: t
 BUSHING = (20.0, 26.0, 20.0)    # oilite / igus 20 x 26 x 20 in the hub boss
 # side sockets on the pole flats, above the yoke: the orb's three cables (coiled, unplugged and stowed for travel)
 SIDE_R = 46.0               # from the pivot axis
-SOCKETS = (("power", -1, -30.0, "gx12"), ("audio", -1, 6.0, "jack35"), ("usb", 1, -12.0, "gx12"))  # psi as TOGGLE_PSI
+SOCKETS = (("power", -1, -30.0, "gx12"), ("audio", -1, 6.0, "jack35"), ("usb", 1, -12.0, "gx12"))  # psi as BUTTON_PSI
 SOCKET = {"gx12": dict(hole=12.2, flange=15.0, front=3.0, body=(13.0, 16.0), plug=(13.0, 38.0)),     # GX12 aviator
           "jack35": dict(hole=6.2, flange=10.0, front=2.0, body=(9.0, 12.0), plug=(7.0, 30.0))}      # 3.5 mm TRS
 HUB_BOSS = (107.0, POLE_X - WALL, 52.0)   # x0, x1, OD (top clears the display's edge plugs)

@@ -7,7 +7,7 @@ planes x = +/-CHEEK_X into four pieces that each fit the 255 mm envelope and pri
                  the pivot axis). Printed standing on a cheek-seam face (x up): every surface is within 45 deg of
                  vertical.
   cheek_l/_r     the two 'ears': each carries the pole flat (screwed to the chassis hub boss, hidden by the yoke) and
-                 three toggles. Printed standing on the face-plane edge (x horizontal).
+                 three buttons. Printed standing on the face-plane edge (x horizontal).
 
 Joints: each cheek has a lip running 11 mm under the crown and belly edges, and the belly has one under the crown's
 back edge; button-head M3s go through the outer piece into inserts in lip bosses (a rivet line round each ear, and
@@ -85,9 +85,9 @@ def _screw_boss(p, n):
     return boss, ins, clr
 
 
-def toggle_points(sx):
-    x = sx * math.sqrt(P.R ** 2 - P.TOGGLE_RHO ** 2)
-    return [on_sphere(x, P.TOGGLE_RHO, psi) for psi in P.TOGGLE_PSI]
+def button_points(sx):
+    x = sx * math.sqrt(P.R ** 2 - P.BUTTON_RHO ** 2)
+    return [on_sphere(x, P.BUTTON_RHO, psi) for psi in P.BUTTON_PSI]
 
 
 def vent_slots():
@@ -134,12 +134,12 @@ def pieces():
                 _, y, z = P.socket_point(sx, psi)
                 a, b = sorted((sx * (P.POLE_X - P.WALL - 1), sx * (P.POLE_X + 1)))
                 ck = ck.cut(xcyl(a, b, y, z, P.SOCKET[kind]["hole"]))
-        # toggles: flat land inside, spot face outside, M6 bushing hole
-        for p, n in toggle_points(sx):
-            land = along(p, [-c for c in n], P.WALL + 1.5, P.TOGGLE["land"] + 3.0, back=-0.6)
+        # buttons: flat land inside (for the nut), spot face outside (for the bezel), M16 hole
+        for p, n in button_points(sx):
+            land = along(p, [-c for c in n], P.WALL + 1.5, P.BUTTON["land"], back=-0.6)
             ck = ck.union(land.intersect(sphere(P.R)))
-            ck = ck.cut(along(p, n, 6.0, P.TOGGLE["land"], back=0.6))
-            ck = ck.cut(along(p, n, 20.0, P.TOGGLE["hole"], back=12.0))
+            ck = ck.cut(along(p, n, 6.0, P.BUTTON["face"], back=0.6))
+            ck = ck.cut(along(p, n, 20.0, P.BUTTON["hole"], back=12.0))
         cheeks[nm] = ck
     # back seam: belly lip under the crown + screws
     lip = _lip_band().intersect(box(-P.CHEEK_X + P.LIP_W + 0.5, P.CHEEK_X - P.LIP_W - 0.5, -0.01, P.LIP_W, -big, -P.FACE_D))
@@ -164,12 +164,13 @@ def sockets_ref(plugged=False):
     return out
 
 
-def toggles_ref(sx):
-    """Toggle switches: bushing + lever outside, body inside."""
+def buttons_ref(sx):
+    """Push buttons: chrome bezel on the spot face outside; body, pins and nut inside."""
     parts = []
-    bw, bd, bh = P.TOGGLE["body"]
-    for p, n in toggle_points(sx):
-        parts.append(along(p, n, 9.0, 6.0, back=0.6))                  # bushing + nut
-        parts.append(along(p, n, P.TOGGLE["lever"][1] + 9.0, P.TOGGLE["lever"][0], back=-8.0))   # lever (centred)
-        parts.append(along(p, [-c for c in n], bh, bw * 0.9, back=-(P.WALL + 1.5)))   # body (as a cylinder)
+    b = P.BUTTON
+    for p, n in button_points(sx):
+        inn = [-c for c in n]
+        parts.append(along(p, n, b["bezel"][1], b["bezel"][0], back=0.6))                  # bezel
+        parts.append(along(p, inn, b["body"][1] + b["pins"], b["body"][0], back=-0.6))      # body + pins
+        parts.append(along(p, inn, b["nut"][1], b["nut"][0], back=-(0.6 + P.WALL + 1.5)))  # nut on the land
     return union_all(parts)

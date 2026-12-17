@@ -165,8 +165,10 @@ PASS orb: e-ink + retainer vs display: overlap 0.0 mm3
 PASS orb: e-ink retainer vs shell: overlap 0.0 mm3
 PASS orb: lamps vs display: overlap 0.0 mm3
 PASS orb: lamps vs ring: overlap 0.0 mm3
-PASS orb: toggles vs side frames: overlap 0.0 mm3
-PASS orb: toggles vs display: overlap 0.0 mm3
+PASS orb: buttons vs side frames: overlap 0.0 mm3
+PASS orb: buttons vs display: overlap 0.0 mm3
+PASS orb: buttons vs Pi 4: overlap 0.0 mm3
+PASS orb: buttons vs bushings: overlap 0.0 mm3
 PASS orb: ring vs shell: overlap 0.0 mm3
 PASS orb: ring vs face panel: overlap 0.0 mm3
 PASS orb: face mask vs ring: overlap 0.0 mm3
@@ -175,7 +177,7 @@ PASS orb: tubes vs side frames: overlap 0.0 mm3
 PASS orb: bushings vs shell: overlap 0.0 mm3
 PASS orb: side sockets vs side frames: overlap 0.0 mm3
 PASS orb: side sockets vs shell: overlap 0.0 mm3
-PASS orb: side sockets vs toggles: overlap 0.0 mm3
+PASS orb: side sockets vs buttons: overlap 0.0 mm3
 PASS orb: side sockets vs display + adapters: overlap 0.0 mm3
 PASS orb: side sockets vs Pi 4: overlap 0.0 mm3
 INFO glass corners reach 141.1 mm from the face centre; face circle 290, orb 307, 286 across the pole flats
@@ -239,9 +241,9 @@ PASS left stick bank keeps 2.5 mm of wall to the bowl (overlap 0.0 mm3)
 PASS right stick bank keeps 2.5 mm of wall to the bowl (overlap 0.0 mm3)
 PASS left cable drawer pulls straight out 120 mm (overlap 0.0 mm3)
 PASS right cable drawer pulls straight out 120 mm (overlap 0.0 mm3)
-INFO orb mass ~2.08 kg (shell, face and frames solid PETG; display 650 g)
-INFO open: centre of mass 1.1 mm in front of the pivot, -3.0 mm above it -> 0.02 N.m tipping it forward (face down)
-INFO travel: centre of mass 3.1 mm behind the pivot, -0.4 mm above it -> 0.06 N.m tipping it back
+INFO orb mass ~2.14 kg (shell, face and frames solid PETG; display 650 g)
+INFO open: centre of mass 0.1 mm in front of the pivot, -1.9 mm above it -> 0.00 N.m tipping it forward (face down)
+INFO travel: centre of mass 1.8 mm behind the pivot, +0.3 mm above it -> 0.04 N.m tipping it back
 INFO overall (open) 330 x 376 x 350 mm; screen centre 207 mm above the underside
 INFO travel 330 x 376 x 350 mm
 INFO battery 12 x 18650 1S12P ~149 Wh: ~18 h at 7 W

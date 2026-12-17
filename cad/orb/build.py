@@ -165,7 +165,7 @@ def orb_refs():
     r = {}
     r.update(CH.refs())
     r.update(F.refs())
-    r["toggles"] = S.toggles_ref(-1).union(S.toggles_ref(1))
+    r["buttons"] = S.buttons_ref(-1).union(S.buttons_ref(1))
     r["sd_cards"] = F.sd_cards()
     sk = S.sockets_ref(plugged=True)
     r["sockets_front"], r["sockets_body"], r["socket_plugs"] = sk["front"], sk["body"], sk["plug"]
@@ -213,13 +213,14 @@ def run_checks(parts):
         ("e-ink + retainer", ref["eink"].union(ol["eink_retainer"]), "display", disp),
         ("e-ink retainer", ol["eink_retainer"], "shell", shell),
         ("lamps", ref["lamps"], "display", disp), ("lamps", ref["lamps"], "ring", rings),
-        ("toggles", ref["toggles"], "side frames", frames), ("toggles", ref["toggles"], "display", disp),
+        ("buttons", ref["buttons"], "side frames", frames), ("buttons", ref["buttons"], "display", disp),
+        ("buttons", ref["buttons"], "Pi 4", ref["pi4"]), ("buttons", ref["buttons"], "bushings", ref["bushings"]),
         ("ring", rings, "shell", shell), ("ring", rings, "face panel", panel),
         ("face mask", ol["face_mask"], "ring", rings),
         ("tubes", ref["tubes"], "shell", shell), ("tubes", ref["tubes"], "side frames", frames),
         ("bushings", ref["bushings"], "shell", shell),
         ("side sockets", ref["sockets_body"], "side frames", frames), ("side sockets", ref["sockets_body"], "shell", shell),
-        ("side sockets", ref["sockets_body"], "toggles", ref["toggles"]),
+        ("side sockets", ref["sockets_body"], "buttons", ref["buttons"]),
         ("side sockets", ref["sockets_body"], "display + adapters", disp), ("side sockets", ref["sockets_body"], "Pi 4", ref["pi4"]),
     ]
     for an, a, bn, b in pairs:
@@ -232,7 +233,7 @@ def run_checks(parts):
     # orb vs cradle through the roll
     cradle_parts = {k: world(v) for k, v in parts.items() if k.startswith("cradle_")}
     outer_list = ([ol[k] for k in ol if k.startswith(("shell_", "ring_", "face_"))]
-                  + [ref["toggles"], ref["fader_knobs"], ref["lamps"], ref["sockets_front"]])
+                  + [ref["buttons"], ref["fader_knobs"], ref["lamps"], ref["sockets_front"]])
     outer_orb = comp(outer_list)
     worst = 0.0
     for r in CHECK_ROLLS:
@@ -367,7 +368,7 @@ def balance(ol, ref):
         fill = 0.75 if k.startswith("frame_") else 1.0
         items.append((vol(s) * DENS * fill, s.val().Center()))
     pts = {"display": (P.T.DISP_MASS, ref["display"]), "pi4 + heatsink": (110.0, ref["pi4"]),
-           "cards": (24 * 0.4, ref["sd_cards"]), "toggles": (6 * 9.0, ref["toggles"]),
+           "cards": (24 * 0.4, ref["sd_cards"]), "buttons": (6 * 18.0, ref["buttons"]),
            "faders": (2 * 12.0, ref["faders"]), "bushings": (2 * 40.0, ref["bushings"])}
     for m, s in pts.values():
         items.append((m, s.val().Center()))
@@ -531,7 +532,7 @@ def scene(parts, roll=0.0, cover=False, explode=0.0):
         if p["orb"] and explode:
             s = s.translate(_explode_dir(k, explode))
         items.append((P.orb_to_world(s, roll) if p["orb"] else s, c))
-    orb_ref = [(ref["display"], SCREEN), (ref["toggles"], CHROME), (ref["fader_knobs"], CHROME),
+    orb_ref = [(ref["display"], SCREEN), (ref["buttons"], CHROME), (ref["fader_knobs"], CHROME),
                (ref["lamps"], AMBER), (ref["eink"], "#9aa5a0"), (ref["ring_screws"], CHROME),
                (ref["sockets_front"], CHROME)]
     if explode:
@@ -599,7 +600,7 @@ def render_all(parts):
                    for kp in parts.items() if kp[1]["orb"])]
     face_items += [(P.orb_to_world(ref[k]), c) for k, c in (("display", SCREEN), ("fader_knobs", CHROME),
                                                               ("lamps", AMBER), ("eink", "#9aa5a0"),
-                                                              ("ring_screws", CHROME), ("toggles", CHROME))]
+                                                              ("ring_screws", CHROME), ("buttons", CHROME))]
     render(face_items, pv("orb_face_detail.png"), elev=8, azim=-90, title="Face: e-ink + lamps, faders, reel door",
            zoom=1.05)
     # door open: cassette tipped out
@@ -612,9 +613,9 @@ def render_all(parts):
              ("shell_belly", ORANGE), ("face_mask", BLACK))]
     render(rest + door_open + [(P.orb_to_world(ref["display"]), SCREEN)], pv("orb_reel_door_open.png"), elev=25,
            azim=-70, title="Reel door tipped open: lift the cassette out (24 microSD along its top)", zoom=1.2)
-    # the switches: three toggles above each hub, and the battery cut-off in the power drawer's plate
-    render(s0, pv("orb_ear_toggles.png"), elev=12, azim=-20, zoom=2.2,
-           title="Right ear: three toggles above the hub (the left ear mirrors it)")
+    # the switches: three buttons above each hub, and the battery cut-off in the power drawer's plate
+    render(s0, pv("orb_ear_buttons.png"), elev=12, azim=-20, zoom=2.2,
+           title="Right ear: three buttons above the hub (the left ear mirrors it)")
     drf = CR.drawer_refs()
     win = P.box(-140, 140, 250, 420, -5, 80)
     near = [(sh.intersect(win), c) for sh, c in rear_items(parts)

@@ -646,7 +646,7 @@ def cover_pieces():
     fill = envelope().union(_ear_profile(-1)).union(_ear_profile(1)).intersect(front_cut()).intersect(
         box(-big, big, P.Y_BASE0, big, -big, big))
     fill = fill.cut(sph(P.R + P.CUP_CLR + 1.0))
-    for sx in (-1, 1):          # the cheek toggles sweep through here as the orb rolls
+    for sx in (-1, 1):          # the cheek buttons sweep through here as the orb rolls
         a, b = sorted((sx * 112.0, sx * (P.YOKE_X - 0.5)))
         fill = fill.cut(P.xcyl(a, b, P.ORB_C_Y, P.ORB_C_Z, 2 * (P.R + 14.0)))
     # magnets: four in the key lid (in bosses down to the plinth), four in the fill's underside (onto its ledge)

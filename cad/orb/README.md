@@ -16,8 +16,10 @@ closes the keys and the front opening, leaving one rounded block.
     - **Below:** the reel door. It is hinged at its foot. Tip it forward and lift out the cassette: 24 microSD cards
       stand edge-up in click slits along its top, and two reel hubs show through the smoked window.
     - **Sides:** a 30 mm fader each, volume on the left and brightness on the right.
-  - **Ears (cheeks):** three mini toggles above each hub (`orb_ear_toggles.png`). Suggested jobs, all low-current
-    logic lines to the Pi / boost:
+  - **Ears (cheeks):** three chrome push buttons above each hub (`orb_ear_buttons.png`): Adafruit rugged metal 16 mm
+    latching on/off with an LED ring. The bezel stands 1.5 mm proud, so nothing catches in travel. Wire each ring's
+    LED through the button's own NO contact and it lights only while that job is on (built-in resistor, 3–6 V).
+    Suggested jobs, all low-current logic lines to the Pi / boost:
     - left: **POWER** (the boost's enable line), **LAMPS**, **SPEAKERS** (amp mute)
     - right: **RADIO** (Wi-Fi/Bluetooth kill), **KEY LIGHT** (the pad's iris LEDs), **E-INK** (status refresh on/off)
   - **Side sockets:** each ear has a flat pole where the yoke's pivot enters. Above the yoke, that flat carries the
@@ -85,7 +87,7 @@ straight from each screen corner through the ring and round the ear.
 | File | What it holds |
 |---|---|
 | `params.py` | Proportions, the orb ⇄ world frames, part data (display / Pi / keyboard come from `cad/v4`). |
-| `shell.py` | Orb shell pieces, lips and joint bosses, pole flats, toggle lands, vent belt. |
+| `shell.py` | Orb shell pieces, lips and joint bosses, pole flats, button lands, vent belt. |
 | `face.py` | Face panel pieces, mask, trim ring, reel door + pane, cassette, e-ink retainer, face hardware refs. |
 | `chassis.py` | Side frames (display mount + hub bosses), tubes, bushings, display / Pi refs. |
 | `cradle.py` | Cradle (one solid, split into layers), power drawer, hub caps, grilles, travel cover, keyboard placement. |
@@ -108,7 +110,9 @@ straight from each screen corner through the ring and round the ear.
   - 2 × 5 mm amber LEDs in 8 mm chrome holders
 - **Controls and drivers:**
   - 2 × 30 mm-travel slide pots
-  - 6 × mini toggles with M6 bushings (ears), plus 1 rated ≥ 5 A DC for the battery cut-off
+  - 6 × Adafruit rugged metal 16 mm latching on/off buttons with LED ring (ears): 482 green, 915 blue, 916 red,
+    917 white; e.g. POWER red, RADIO blue, the rest white
+  - 1 × mini toggle with an M6 bushing, rated ≥ 5 A DC, for the battery cut-off
   - 2 × 2" drivers
 - **USB and power:**
   - 2 × panel-mount USB-A couplers
@@ -135,7 +139,8 @@ straight from each screen corner through the ring and round the ear.
 - **Side sockets:** GX12 socket length behind the panel (≤ 16 mm modelled), and that your coiled cables' coils
   and plugs fit the cable drawers (coil OD ≤ 12, plug ≤ 12.5 dia).
 - **Boost:** mount it in the orb (not modelled): a 1S-input 5 V ≥ 5 A board on the inside of the belly, near the Pi.
-- **Toggles and pots:** the toggle body size and the slide-pot body and tab spacing.
+- **Buttons, toggle and pots:** the buttons' 16.3 mm hole and 35 mm depth behind the bezel (Adafruit's drawing), the
+  cut-off toggle's body size, and the slide-pot body and tab spacing.
 - **2" driver:** its flange diameter and screw circle (modelled as 55 mm with a 62 mm circle).
 - **Cell holders:** 76.5 × 20.7 × 19.8 (as in v4).
 - **E-ink:** the module outline (65 × 30.5).
